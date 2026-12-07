@@ -16,8 +16,8 @@ fi
 
 tfsec_extra_args=()
 if [ -n "${INPUT_ADDITIONAL_ARGS}" ]; then
-  while IFS= read -r -d '' t; do tfsec_extra_args+=("$t"); done \
-    < <(printf '%s' "${INPUT_ADDITIONAL_ARGS}" | xargs printf '%s\0')
+  # shellcheck disable=SC2206
+  tfsec_extra_args=(${INPUT_ADDITIONAL_ARGS})   # same split and glob as upstream's unquoted expansion
 fi
 
 SOFT_FAIL=""
