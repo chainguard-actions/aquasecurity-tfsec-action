@@ -24,10 +24,9 @@ fi
 
 FORMAT=${INPUT_FORMAT:-default}
 
-tfsec_args=()
-if [ -n "${TFSEC_ARGS_OPTION}" ]; then
-  while IFS= read -r -d '' t; do tfsec_args+=("$t"); done \
-    < <(printf '%s' "${TFSEC_ARGS_OPTION}" | xargs printf '%s\0')
-fi
+# Same whitespace split and glob as upstream's unquoted ${TFSEC_ARGS_OPTION};
+# nothing in the value is evaluated.
+# shellcheck disable=SC2206
+tfsec_args=(${TFSEC_ARGS_OPTION})
 
 tfsec --format="${FORMAT}" ${SOFT_FAIL:+"$SOFT_FAIL"} "${tfsec_args[@]}" "${INPUT_WORKING_DIRECTORY}"
