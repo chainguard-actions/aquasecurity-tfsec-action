@@ -57,8 +57,10 @@ if [ -n "${INPUT_SOFT_FAIL}" ]; then
 fi
 
 if [ -n "${INPUT_ADDITIONAL_ARGS}" ]; then
-  while IFS= read -r -d '' t; do tfsec_args+=("$t"); done \
-    < <(printf '%s' "${INPUT_ADDITIONAL_ARGS}" | xargs printf '%s\0')
+  # Same whitespace split and glob as upstream's unquoted ${TFSEC_ARGS_OPTION};
+  # nothing in the value is evaluated.
+  # shellcheck disable=SC2206
+  tfsec_args+=(${INPUT_ADDITIONAL_ARGS})
 fi
 
 FORMAT=${INPUT_FORMAT:-default}
